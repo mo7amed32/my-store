@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Products</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">Hamo Store⚡</a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="products.html">Products</a></li>
+                    <li class="nav-item"><a class="nav-link" href="cart.html">Cart</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About Me</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-5">
+        <h2 class="text-center mb-5 fw-bold">All Products Catalog</h2>
+        <div class="row" id="products-area"></div>
+    </div>
+
+    <footer class="bg-dark text-white text-center py-4 mt-5"><p class="mb-0">&copy; 2025 Hamo Store</p></footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        const products = [
+            {id:1, name:"Samsung 55 4K", price:18500, img:"images/1.jpg"}, {id:2, name:"LG UHD 43", price:12000, img:"images/2.jpg"},
+            {id:3, name:"Sony 65 OLED", price:28000, img:"images/3.jpg"}, {id:4, name:"Tornado 32", price:5500, img:"images/4.jpg"},
+            {id:5, name:"Dell 24 IPS", price:4500, img:"images/5.jpg"}, {id:6, name:"Samsung Curved", price:7200, img:"images/6.jpg"},
+            {id:7, name:"BenQ Zowie", price:9000, img:"images/7.jpg"}, {id:8, name:"Toshiba 50", price:14000, img:"images/8.jpg"},
+            {id:9, name:"ViewSonic 2K", price:11500, img:"images/9.jpg"}, {id:10, name:"ATA 32", price:3500, img:"images/10.jpg"},
+            {id:11, name:"HP 22 Monitor", price:3200, img:"images/11.jpg"}, {id:12, name:"UnionAire 43", price:8500, img:"images/12.jpg"},
+            {id:13, name:"Asus Gaming", price:7500, img:"images/13.jpg"}, {id:14, name:"MSI Curved", price:8200, img:"images/14.jpg"},
+            {id:15, name:"Sharp 4K", price:15000, img:"images/15.jpg"}, {id:16, name:"Samsung 32", price:6000, img:"images/16.jpg"},
+            {id:17, name:"LG Gaming", price:9500, img:"images/17.jpg"}, {id:18, name:"Acer 24", price:3800, img:"images/18.jpg"},
+            {id:19, name:"Hoho 32", price:3000, img:"images/19.jpg"}, {id:20, name:"JAC Smart", price:7800, img:"images/20.jpg"},
+            {id:21, name:"Astra HD", price:550, img:"images/21.jpg"}, {id:22, name:"Truman WiFi", price:850, img:"images/22.jpg"},
+            {id:23, name:"Android Box", price:1600, img:"images/23.jpg"}, {id:24, name:"Qmax MST", price:700, img:"images/24.jpg"},
+            {id:25, name:"Sat Finder", price:450, img:"images/25.jpg"},
+            {id:26, name:"JBL Speaker", price:3200, img:"images/26.jpg"}, {id:27, name:"Sony Theater", price:6500, img:"images/27.jpg"},
+            {id:28, name:"Pioneer Sub", price:4000, img:"images/28.jpg"}, {id:29, name:"Ceiling Spk", price:900, img:"images/29.jpg"},
+            {id:30, name:"Wireless Headset", price:1200, img:"images/30.jpg"}
+        ];
+
+        const container = document.getElementById('products-area');
+        products.forEach(p => {
+            container.innerHTML += `
+                <div class="col-md-3 mb-4">
+                    <div class="card h-100 shadow-sm">
+                        <img src="${p.img}" class="card-img-top" style="height:180px; object-fit:contain;" onerror="this.src='https://placehold.co/400?text=No+Img'">
+                        <div class="card-body text-center">
+                            <h6>${p.name}</h6>
+                            <p class="fw-bold text-primary">${p.price} EGP</p>
+                            <button onclick="addToCart(${p.id})" class="btn btn-primary w-100 btn-sm">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            let cart = JSON.parse(localStorage.getItem('hamo_store_db')) || [];
+            cart.push(product);
+            localStorage.setItem('hamo_store_db', JSON.stringify(cart));
+            alert("✅ Added: " + product.name);
+        }
+    </script>
+</body>
+</html>

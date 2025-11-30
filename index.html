@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hamo Store - Home</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@800&family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-3" href="index.html" style="font-family: 'Orbitron', sans-serif;">
+                Hamo Store <i class="fa-solid fa-bolt text-warning mx-1"></i> <span class="text-info"></span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+                    <li class="nav-item"><a class="nav-link" href="cart.html">Cart</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About Me</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="hero-content container">
+            <h1 class="display-3 fw-bold mb-4">Welcome to Hamo Store</h1>
+            <p class="lead mb-4 fs-4">Your Expert Center for Screens & Electronics.</p>
+            <a href="products.html" class="btn btn-primary btn-lg rounded-pill px-5">View All Products 👇</a>
+        </div>
+    </div>
+
+    <div class="container my-5">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Our Services</h2>
+        </div>
+        <div class="row g-4 text-center">
+            <div class="col-md-4">
+                <div class="service-box h-100 p-4 shadow-sm rounded border-bottom border-primary border-4">
+                    <i class="fa-solid fa-screwdriver-wrench fa-3x text-primary mb-3"></i>
+                    <h4>Screen Repair</h4>
+                    <p class="text-muted">Expert maintenance for Smart TVs & Monitors.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="service-box h-100 p-4 shadow-sm rounded border-bottom border-info border-4">
+                    <i class="fa-solid fa-microchip fa-3x text-info mb-3"></i>
+                    <h4>Electronics</h4>
+                    <p class="text-muted">Receivers & Audio systems maintenance.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="service-box h-100 p-4 shadow-sm rounded border-bottom border-warning border-4">
+                    <i class="fa-solid fa-code fa-3x text-warning mb-3"></i>
+                    <h4>Programming</h4>
+                    <p class="text-muted">Software development & IT Support.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-light py-5 mb-5">
+        <div class="container text-center">
+            <h2 class="fw-bold mb-4">Why Choose Hamo Store?</i></h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <p class="lead text-secondary lh-lg">
+                        We are specialists with over <strong>10 years of experience</strong> in Electronics & Maintenance. 
+                        At Hamo Store, we provide the best <strong>Smart Screens, Receivers, and Audio Systems</strong> at the lowest prices.
+                        Whether you need a new device or want to fix your old one, we are here for you.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container mb-5">
+        <h2 class="text-center mb-5 fw-bold">Featured Products 🔥</h2>
+        <div class="row" id="featured-products"></div>
+    </div>
+
+    <footer class="bg-dark text-white text-center py-4 mt-5"><div class="container"><p class="mb-0">&copy; 2025 Hamo Store</p></div></footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // الـ 4 منتجات بتوع الصفحة الرئيسية
+        // تأكد ان الصور اسمها 1.jpg, 2.jpg وهكذا
+        const homeProducts = [
+            { name: "Samsung 55 4K", price: 18500, img: "images/1.jpg" },
+            { name: "LG UHD 43", price: 12000, img: "images/2.jpg" },
+            { name: "Sony 65 OLED", price: 28000, img: "images/3.jpg" },
+            { name: "Pioneer Subwoofer", price: 4500, img: "images/28.jpg" }
+        ];
+
+        const container = document.getElementById('featured-products');
+        homeProducts.forEach(p => {
+            container.innerHTML += `
+                <div class="col-md-3 mb-4">
+                    <div class="card h-100 shadow-sm border-0">
+                        <img src="${p.img}" class="card-img-top" style="height:200px; object-fit:contain;" onerror="this.src='https://placehold.co/400?text=Image'">
+                        <div class="card-body text-center">
+                            <h6>${p.name}</h6>
+                            <p class="fw-bold text-primary">${p.price} EGP</p>
+                            <button onclick="addToCart('${p.name}', ${p.price}, '${p.img}')" class="btn btn-primary w-100 btn-sm">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+
+        // دالة الإضافة الموحدة (حطها في index.html وفي products.html)
+function addToCart(name, price, img) {
+    // 1. بنفتح الخزنة (أو بنعمل واحدة جديدة لو مفيش)
+    let cart = JSON.parse(localStorage.getItem('hamo_store_db')) || [];
+    
+    // 2. بنحط المنتج جوه الخزنة
+    cart.push({ name: name, price: price, img: img });
+    
+    // 3. بنقفل الخزنة ونحفظ التغييرات
+    localStorage.setItem('hamo_store_db', JSON.stringify(cart));
+    
+    // 4. رسالة نجاح
+    alert("✅ تم إضافة: " + name);
+}
+    </script>
+</body>
+</html>
